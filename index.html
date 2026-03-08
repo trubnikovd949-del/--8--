@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, любимая бабушка!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #4a4a4a;
+            /* Важно: не ограничиваем высоту, скролл будет работать */
+            min-height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Экран с кнопкой */
+        #start-screen {
+            height: 100vh; /* Кнопка по центру экрана при старте */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            background-color: #ffe6e6;
+            transition: opacity 0.8s ease;
+        }
+
+        /* Стиль кнопки-цветов */
+        .flower-btn {
+            font-size: 100px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .flower-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .flower-btn:active {
+            transform: scale(0.95);
+        }
+
+        .hint-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        /* Экран с открыткой */
+        #card-screen {
+            display: none; /* Скрыто по умолчанию */
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        /* Контейнер для видео */
+        .video-container {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            display: block; /* Убирает отступы снизу */
+        }
+
+        /* Текстовая часть */
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #888;
+        }
+
+        /* Анимация плавания цветка */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Адаптив для мобильных */
+        @media (max-width: 600px) {
+            .flower-btn { font-size: 80px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Экран 1: Кнопка -->
+    <div id="start-screen">
+        <button class="flower-btn" onclick="openCard()">🌸</button>
+        <div class="hint-text">Нажми на цветок для бабушки</div>
+    </div>
+
+    <!-- Экран 2: Открытка -->
+    <div id="card-screen">
+        <div class="video-container">
+            <!-- 
+               playsinline - важно для iPhone, чтобы видео играло на весь экран, а не в плеере
+               muted - обязательно для автозапуска в большинстве браузеров
+               loop - зацикливание
+               controls убраны, как ты просил
+            -->
+            <video id="greeting-video" autoplay muted loop playsinline>
+                <source src="Спрайт-0007.mp4" type="video/mp4">
+                Твой браузер не поддерживает видео.
+            </video>
+        </div>
+
+        <h1>С 8 Марта, любимая бабушка!</h1>
+        
+        <p>
+            Дорогая моя! Поздравляю тебя с самым нежным и весенним праздником.<br>
+            Желаю тебе крепкого здоровья, бесконечного счастья и чтобы каждый день<br>
+            приносил только радость и улыбки. Ты — самое дорогое, что у нас есть!
+        </p>
+        
+        <p>Пусть весна цветет в душе, а в доме всегда будет уютно и тепло.</p>
+
+        <div class="signature">
+            С любовью, Артём ❤️
+        </div>
+        
+        <!-- Добавим пустое пространство внизу, чтобы было удобно скроллить -->
+        <div style="height: 100px;"></div>
+    </div>
+
+    <script>
+        function openCard() {
+            const startScreen = document.getElementById('start-screen');
+            const cardScreen = document.getElementById('card-screen');
+            const video = document.getElementById('greeting-video');
+
+            // 1. Плавно скрываем кнопку
+            startScreen.style.opacity = '0';
+            
+            // Ждем пока исчезнет (0.8 сек) и переключаем экраны
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                cardScreen.style.display = 'block';
+                
+                // Небольшая задержка для плавного появления контента
+                setTimeout(() => {
+                    cardScreen.style.opacity = '1';
+                    
+                    // 2. Устанавливаем скорость видео в 2 раза меньше (0.5x)
+                    // Это делается через JS, так как в HTML нет атрибута для скорости
+                    video.playbackRate = 0.5; 
+                    
+                    // Попытка перезапустить видео с новой скоростью, если оно уже начало играть
+                    video.pause();
+                    video.play();
+                    
+                }, 50);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
